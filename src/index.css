@@ -1,0 +1,81 @@
+@import url("https://fonts.googleapis.com/css2?family=Chivo:ital,wght@0,100..900;1,100..900&family=Edu+AU+VIC+WA+NT+Dots&family=Edu+AU+VIC+WA+NT+Pre&family=Ga+Maamli&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Merriweather:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400;1,700;1,900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Redressed&family=Roboto:ital,wght@0,100..900;1,100..900&family=Source+Code+Pro:ital,wght@0,200..900;1,200..900&family=Source+Sans+3:ital,wght@0,200..900;1,200..900&display=swap");
+@import url('https://fonts.googleapis.com/css2?family=Courgette&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-family: "Inter", sans-serif;
+  --font-style: "Courgette", cursive;
+
+  --color-firework-gold: #ffd700;
+  --color-firework-primary: #ff4500;
+  --color-firework-secondary: #1e90ff;
+  --color-firework-accent: #32cd32;
+
+  --background-gradient-fireworks: linear-gradient(180deg, #ff4500, #ffd700);
+
+   --color-background: 0 0% 100%;
+  --color-foreground: 25 25% 15%;
+
+  --color-primary: 15 85% 55%;
+  --color-secondary: 35 90% 65%;
+  --color-accent: 5 75% 50%;
+  --color-muted: 45 25% 90%;
+
+  --shadow-festive: 0 10px 30px -5px hsl(25 95% 65% / 0.3);
+  --shadow-glow: 0 0 40px hsl(45 100% 70% / 0.4);
+
+  --radius-xl: 0.75rem;
+
+  @keyframes sparkle {
+    0%,
+    100% {
+      opacity: 0.2;
+      transform: scale(0.8);
+    }
+    50% {
+      opacity: 1;
+      transform: scale(1.2);
+    }
+  }
+
+  @keyframes fireworks {
+    0% {
+      transform: scale(0.5);
+      opacity: 0;
+    }
+    50% {
+      transform: scale(1.2);
+      opacity: 1;
+    }
+    100% {
+      transform: scale(0.8);
+      opacity: 0;
+    }
+  }
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+  @keyframes bounce {
+  0%, 100% {
+    transform: translateY(-25%);
+    animation-timing-function: cubic-bezier(0.8, 0, 1, 1);
+  }
+  50% {
+    transform: none;
+    animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
+  }
+}
+
+  --animate-sparkle: sparkle 1s infinite alternate;
+  --animate-fireworks: fireworks 1.5s infinite;
+  --animate-float: float 3s ease-in-out infinite;
+  --animate-bounce: bounce 3s infinite;
+}
