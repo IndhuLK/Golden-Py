@@ -16,7 +16,7 @@ const products = [
 
 const MostLove = () => {
   return (
-    <section className="py-10 px-4 md:px-16 font-sans relative bg-background">
+    <section className="py-10 md:px-30 px-10 font-family relative bg-background">
       <h2 className="text-2xl font-bold mb-2 text-foreground">Most Loved</h2>
       <p className="text-muted-foreground mb-8">The crackers everyone is talking about.</p>
 
@@ -44,10 +44,12 @@ const MostLove = () => {
         >
           {products.map((product) => (
             <SwiperSlide key={product.id}>
-              <div className="p-4 relative hover:shadow-xl transition-all duration-300 text-center bg-card rounded-lg border">
-                <div className="rounded-lg">
+              <div className="p-4 relative hover:shadow-xl transition-all duration-300 
+              text-center bg-card rounded-lg ">
+                <div className="border border-gray-200  rounded-lg">
                   {product.badge && (
-                    <span className="absolute top-2 left-2 bg-firework-gold text-black text-xs px-2 py-1 rounded-xl font-medium z-10">
+                    <span className="absolute top-2 left-2 bg-firework-gold text-black 
+                    text-xs px-2 py-1 rounded-xl font-medium z-10">
                       {product.badge}
                     </span>
                   )}
@@ -76,12 +78,12 @@ const MostLove = () => {
                 <div className="mb-4 text-center">
                   <span className="text-lg font-bold text-gray-800 mr-2">{product.price}</span>
                   <span className="line-through text-gray-400 text-sm mr-2">{product.oldPrice}</span>
-                  <span className="text-white text-sm font-semibold bg-red-500 px-3 px-3 rounded py-1">
+                  <span className="text-white text-sm font-semibold bg-red-500 px-3  rounded py-1">
                     {product.discount}
                   </span>
                 </div>
 
-                <button className="w-full border border-border rounded-lg py-2 text-sm hover:bg-muted transition-colors cursor-pointer">
+                <button className="w-full border border-gray-300 rounded-lg py-2 text-sm hover:bg-gray-100 cursor-pointer">
                   Add to cart
                 </button>
               </div>
@@ -91,14 +93,18 @@ const MostLove = () => {
 
         {/* Custom Navigation Buttons */}
         <button
-          className="swiper-button-prev-custom absolute left-[-14px] top-1/2 transform -translate-y-1/2 z-20 bg-background border border-border cursor-pointer p-2 rounded-full shadow-md hover:bg-muted transition-colors"
+          className="swiper-button-prev-custom absolute left-[-14px] top-1/2 transform 
+          -translate-y-1/2 z-20 bg-gray-100  cursor-pointer p-2 rounded-full 
+          shadow-md hover:bg-gray-200 transition-colors"
           aria-label="Previous"
         >
           <ChevronLeft className="w-6 h-6 text-foreground" />
         </button>
 
         <button
-          className="swiper-button-next-custom absolute right-[-14px] top-1/2 transform -translate-y-1/2 z-20 bg-background border border-border cursor-pointer p-2 rounded-full shadow-md hover:bg-muted transition-colors"
+          className="swiper-button-next-custom absolute right-[-14px] top-1/2 transform 
+          -translate-y-1/2 z-20 bg-gray-100  cursor-pointer p-2 rounded-full 
+          shadow-md hover:bg-gray-200 transition-colors"
           aria-label="Next"
         >
           <ChevronRight className="w-6 h-6 text-foreground" />

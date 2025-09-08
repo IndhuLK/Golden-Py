@@ -51,7 +51,7 @@ const products = [
 
 const FestiveSpecials = () => {
   return (
-    <section className="py-10 px-16 font-family">
+    <section className="py-10 md:px-30 px-10 font-family">
       {/* Heading */}
       <h2 className="text-2xl font-bold mb-2">Festive Specials</h2>
       <p className="text-gray-500 mb-8">
@@ -63,9 +63,11 @@ const FestiveSpecials = () => {
         {products.map((product) => (
           <div
             key={product.id}
-            className="p-4 relative rounded-lg shadow-sm hover:shadow-lg transition text-center"
+            className="p-4 relative hover:shadow-xl transition-all duration-300 
+              text-center bg-card rounded-lg"
           >
             {/* Badge */}
+            <div className="border border-gray-200  rounded-lg">
             {product.badge && (
               <span className="absolute top-2 left-2 bg-red-500 text-white text-xs px-2 py-1 rounded">
                 {product.badge}
@@ -78,6 +80,7 @@ const FestiveSpecials = () => {
               alt={product.title}
               className="w-full h-40 object-contain mt-4 mb-4"
             />
+            </div>
 
             {/* Title */}
             <h3 className="font-semibold text-gray-800 text-sm text-center">

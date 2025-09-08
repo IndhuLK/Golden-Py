@@ -1,11 +1,12 @@
 import React from 'react'
-import ProductTable from './ProductTable'
+
+import MultiCategoryStore from './MultiCategoryStore'
 
 
 const Price = () => {
   return (
     <div>
-      <ProductTable />
+      <MultiCategoryStore />
     
     </div>
   )

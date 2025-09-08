@@ -51,7 +51,7 @@ const Favorites = () => {
             </div>
 
             {/* Shop Now Button */}
-            <button className="mt-4 text-sm font-semibold text-black hover:text-red-500">
+            <button className="mt-4 text-sm font-semibold text-black hover:text-red-500 cursor-pointer">
               Shop Now
             </button>
           </div>

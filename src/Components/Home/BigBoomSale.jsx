@@ -1,11 +1,11 @@
-import React, { useRef } from "react";
+import React, { useRef, useEffect } from "react";
 import { Star, ChevronLeft, ChevronRight } from "lucide-react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation, Autoplay } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/navigation";
 
-import ProductImg from "../../assets/Boom.png"; // replace with your product image
+import ProductImg from "../../assets/Boom.png";
 
 const products = [
   { id: 1, title: "Pink Hero Gift Box", box: "1 Box (42Pcs)", image: ProductImg, price: "₹450", oldPrice: "₹1000", discount: "90% OFF", rating: 4, badge: "Sale" },
@@ -18,12 +18,23 @@ const products = [
 const BigBoomSale = () => {
   const prevRef = useRef(null);
   const nextRef = useRef(null);
+  const swiperRef = useRef(null);
+
+  useEffect(() => {
+    if (swiperRef.current && prevRef.current && nextRef.current) {
+      swiperRef.current.params.navigation.prevEl = prevRef.current;
+      swiperRef.current.params.navigation.nextEl = nextRef.current;
+      swiperRef.current.navigation.init();
+      swiperRef.current.navigation.update();
+    }
+  }, []);
 
   return (
-    <section className="py-12 px-6 md:px-16 font-family relative">
-      {/* Heading */}
+    <section className="py-12 md:px-30 px-10 font-family relative">
       <h2 className="text-2xl font-bold mb-2">Big Boom Sale</h2>
-      <p className="text-gray-500 mb-8">Celebrate with explosive discounts up to 90%.</p>
+      <p className="text-gray-500 mb-8">
+        Celebrate with explosive discounts up to 90%.
+      </p>
 
       <div className="relative">
         <Swiper
@@ -37,38 +48,31 @@ const BigBoomSale = () => {
             1280: { slidesPerView: 4 },
           }}
           autoplay={{ delay: 2500, disableOnInteraction: false }}
-          onBeforeInit={(swiper) => {
-            swiper.params.navigation.prevEl = prevRef.current;
-            swiper.params.navigation.nextEl = nextRef.current;
-          }}
+          onSwiper={(swiper) => (swiperRef.current = swiper)}
         >
           {products.map((product) => (
             <SwiperSlide key={product.id}>
-              {/* Card */}
               <div className="p-4 relative hover:shadow-lg transition text-center bg-white rounded-lg">
-                <div className='border border-gray-200 rounded-lg'>
-                {/* Badge */}
-                {product.badge && (
-                  <span className="absolute top-2 left-2 bg-gradient-to-r to-yellow-400 from-orange-500 
-             text-white text-xs px-2 py-1 rounded shadow-md">
-                    {product.badge}
-                  </span>
-                )}
+                <div className="border border-gray-200 rounded-lg">
+                  {product.badge && (
+                    <span className="absolute top-2 left-2 bg-gradient-to-r to-yellow-400 from-orange-500 
+                    text-white text-xs px-2 py-1 rounded shadow-md">
+                      {product.badge}
+                    </span>
+                  )}
 
-                {/* Image */}
-                <img
-                  src={product.image}
-                  alt={product.title}
-                  className="w-full h-40 object-contain mt-4 mb-4"
-                />
+                  <img
+                    src={product.image}
+                    alt={product.title}
+                    className="w-full h-40 object-contain mt-4 mb-4"
+                  />
                 </div>
-                {/* Title */}
+
                 <h3 className="font-semibold text-gray-800 text-sm">
                   {product.title}
                 </h3>
                 <p className="text-gray-500 text-xs mb-2">{product.box}</p>
 
-                {/* Rating */}
                 <div className="flex items-center justify-center mb-2">
                   {[...Array(5)].map((_, i) => (
                     <Star
@@ -81,7 +85,6 @@ const BigBoomSale = () => {
                   ))}
                 </div>
 
-                {/* Price */}
                 <div className="mb-4 text-center">
                   <span className="text-lg font-bold text-gray-800 mr-2">
                     {product.price}
@@ -94,7 +97,6 @@ const BigBoomSale = () => {
                   </span>
                 </div>
 
-                {/* Button */}
                 <button className="w-full border border-gray-300 rounded-lg py-2 text-sm hover:bg-gray-100 cursor-pointer">
                   Add to cart
                 </button>
@@ -106,14 +108,16 @@ const BigBoomSale = () => {
         {/* Arrows */}
         <button
           ref={prevRef}
-          className="absolute left-[-16px] top-1/2 -translate-y-1/2 z-10 bg-gray-100 hover:bg-gray-200 p-2 rounded-full shadow"
+          className="absolute left-[-16px] top-1/2 -translate-y-1/2 z-10 bg-gray-100
+           hover:bg-gray-200 p-2 rounded-full shadow cursor-pointer"
         >
           <ChevronLeft className="w-6 h-6 text-gray-700" />
         </button>
 
         <button
           ref={nextRef}
-          className="absolute right-[-16px] top-1/2 -translate-y-1/2 z-10 bg-gray-100 hover:bg-gray-200 p-2 rounded-full shadow"
+          className="absolute right-[-16px] top-1/2 -translate-y-1/2 z-10 bg-gray-100
+           hover:bg-gray-200 p-2 rounded-full shadow cursor-pointer"
         >
           <ChevronRight className="w-6 h-6 text-gray-700" />
         </button>
