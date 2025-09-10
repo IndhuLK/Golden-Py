@@ -7,6 +7,7 @@ import Footer from './NavFoot/Footer';
 import Price from './Components/PriceList/Price';
 import About from './Components/About/About';
 import SafetyTip from './Components/Safety/SafetyTip';
+import Contact from './Components/Contact/Contact';
 
 
 function App() {
@@ -20,6 +21,7 @@ function App() {
       <Route  path="/" element={<Home />} />
       <Route  path="/about" element={<About />} />
       <Route  path="/safety" element={<SafetyTip />} />
+      <Route  path="/contact" element={<Contact />} />
       <Route  path="/price" element={<Price />} />
     </Routes>
     <Footer/>
